@@ -1,0 +1,607 @@
+/* Variables CSS para colores */
+:root {
+    --color-primary: #E50914; /* Rojo vibrante de Magno */
+    --color-secondary: #000000; /* Negro puro */
+    --color-text-light: #FFFFFF; /* Blanco para textos claros */
+    --color-text-subtle: #CCCCCC; /* Gris claro para textos secundarios */
+    --color-overlay: rgba(0, 0, 0, 0.6); /* Overlay semitransparente */
+}
+
+/* Estilos globales y reseteos básicos */
+html {
+    scroll-behavior: smooth; /* Para el scroll suave al hacer clic en los enlaces */
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif; /* Puedes cambiar por las fuentes que elijas */
+    background-color: var(--color-secondary); /* Fondo negro para toda la web */
+    color: var(--color-text-light); /* Color de texto por defecto */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    color: var(--color-text-light);
+    font-family: 'Arial Black', sans-serif; /* Fuente más robusta para títulos */
+    text-transform: uppercase;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1em;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+/* Estilos para la Hero Section */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    text-align: center;
+    overflow: hidden; /* Para que el video/imagen no se salga */
+    background-color: var(--color-secondary); /* Fondo por si el video no carga */
+}
+
+/* Fondo de video o imagen */
+.hero-background-video { /* Clase específica para el video en Hero */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1; /* Detrás del contenido */
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Asegura que el video/imagen cubra todo el espacio */
+}
+
+
+/* Overlay para mejorar legibilidad del texto */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-overlay); /* Overlay semitransparente negro */
+    z-index: 2; /* Encima del video, debajo del contenido */
+}
+
+/* Contenido de texto y botones */
+.hero-content {
+    position: relative; /* Para estar encima del overlay */
+    z-index: 3;
+    max-width: 900px; /* Ancho máximo para el texto */
+    padding: 20px;
+    color: var(--color-text-light);
+}
+
+.hero-title {
+    font-size: 3.5em; /* Tamaño de fuente grande para el título */
+    margin-bottom: 0.3em;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.5em;
+    margin-bottom: 1.5em;
+    color: var(--color-text-subtle);
+}
+
+/* Estilos de botones */
+.hero-cta-buttons {
+    display: flex;
+    gap: 20px; /* Espacio entre botones */
+    justify-content: center;
+    flex-wrap: wrap; /* Para que los botones se envuelvan en pantallas pequeñas */
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1.1em;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-button {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.primary-button:hover {
+    background-color: darken(var(--color-primary), 10%); /* Esto es para SASS/LESS, en CSS puro usarás un color directo */
+    /* background-color: #c00c10; // Un rojo un poco más oscuro */
+    transform: translateY(-2px); /* Pequeño levantamiento */
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.secondary-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    transform: translateY(-2px);
+}
+
+/* Sección General (para títulos y subtítulos comunes) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 2.8em;
+    text-align: center;
+    margin-bottom: 0.5em;
+    color: var(--color-primary); /* Títulos de sección en rojo */
+}
+
+.section-subtitle {
+    font-size: 1.3em;
+    text-align: center;
+    margin-bottom: 3em; /* Espacio debajo del subtítulo */
+    color: var(--color-text-subtle);
+}
+
+/* Sección Por Qué Magno Gym */
+.why-magno-section {
+    background-color: var(--color-secondary); /* Fondo negro */
+    padding: 80px 0; /* Relleno superior e inferior */
+    color: var(--color-text-light);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas responsivas */
+    gap: 30px; /* Espacio entre los elementos de la cuadrícula */
+}
+
+.benefit-item {
+    background-color: #1a1a1a; /* Un negro un poco más claro para cada tarjeta */
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px); /* Pequeño levantamiento al pasar el ratón */
+}
+
+.benefit-item .icon {
+    font-size: 3em; /* Tamaño de los iconos (emojis por ahora) */
+    color: var(--color-primary); /* Color rojo para los iconos */
+    margin-bottom: 15px;
+    display: block; /* Para centrar el icono si es un texto */
+}
+
+.benefit-item h3 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    color: var(--color-text-light);
+}
+
+.benefit-item p {
+    font-size: 1em;
+    color: var(--color-text-subtle);
+}
+
+/* Sección de Instalaciones (Gallery) */
+.facilities-section {
+    background-color: #1a1a1a; /* Fondo negro ligeramente más claro */
+    padding: 80px 0;
+    color: var(--color-text-light);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.gallery-item {
+    background-color: var(--color-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px; /* Altura fija para las imágenes */
+    object-fit: cover; /* Recorta la imagen para cubrir el espacio */
+    display: block;
+}
+
+.gallery-caption {
+    padding: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--color-primary); /* Leyenda en rojo */
+    text-align: center;
+}
+
+.section-text-center {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.1em;
+    color: var(--color-text-subtle);
+}
+
+/* Sección de Planes */
+.plans-section {
+    background-color: var(--color-secondary); /* Fondo negro */
+    padding: 80px 0;
+    color: var(--color-text-light);
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.plan-card {
+    background-color: #1a1a1a; /* Fondo de tarjeta de plan */
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent; /* Borde para el plan destacado */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.plan-card.featured-plan {
+    border-color: var(--color-primary); /* Borde rojo para el plan destacado */
+    transform: translateY(-10px); /* Ligeramente más alto */
+}
+
+.plan-card h3 {
+    font-size: 2em;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.plan-price {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+}
+
+.plan-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    text-align: left;
+    flex-grow: 1; /* Para que la lista crezca y los botones queden abajo */
+}
+
+.plan-card ul li {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: var(--color-text-subtle);
+    padding-left: 25px;
+    position: relative;
+}
+
+.plan-card ul li::before {
+    content: '✓'; /* Checkmark */
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.plan-card .button {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Sección de Contacto y Ubicación */
+.contact-section {
+    background-color: #1a1a1a;
+    padding: 80px 0;
+    color: var(--color-text-light);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas */
+    gap: 50px;
+    margin-top: 50px;
+    align-items: flex-start; /* Alinea al inicio si los contenidos son de diferente altura */
+}
+
+.contact-info h3 {
+    font-size: 2em;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: var(--color-text-subtle);
+}
+
+.contact-info p strong {
+    color: var(--color-text-light);
+}
+
+.contact-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    padding: 50px 0;
+    text-align: center;
+    border-top: 1px solid #333; /* Borde superior sutil */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan */
+    gap: 30px;
+}
+
+.footer-logo img {
+    height: 60px; /* Tamaño del logo en el footer */
+    filter: brightness(0) invert(1); /* Para logos que necesiten ser blancos en fondo oscuro */
+}
+
+.footer-contact, .footer-nav {
+    text-align: left;
+}
+
+.footer-contact p, .footer-nav li {
+    margin-bottom: 10px;
+    font-size: 1em;
+    color: var(--color-text-subtle);
+}
+
+.footer-contact a, .footer-nav a {
+    color: var(--color-text-subtle);
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover, .footer-nav a:hover {
+    color: var(--color-primary);
+}
+
+.footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: var(--color-text-subtle);
+}
+
+/* Media Queries Globales para Responsive */
+@media (max-width: 900px) {
+    .section-title {
+        font-size: 2.2em;
+    }
+    .section-subtitle {
+        font-size: 1.1em;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr; /* Una columna para el contacto en móviles */
+    }
+    .contact-info, .contact-map {
+        order: unset; /* Reinicia el orden */
+    }
+    .contact-map {
+        margin-top: 30px;
+    }
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-contact, .footer-nav {
+        text-align: center; /* Centra el texto en el footer para móviles */
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5em;
+    }
+    .hero-subtitle {
+        font-size: 1.2em;
+    }
+    .button {
+        width: 100%;
+    }
+    .gallery-grid, .plans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2em;
+    }
+    .hero-subtitle {
+        font-size: 1em;
+    }
+    .button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
+/* Estilos para el Modal de Clase de Prueba */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente oscuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Asegura que esté por encima de todo */
+    backdrop-filter: blur(5px); /* Efecto de desenfoque opcional */
+}
+
+.modal-content {
+    background-color: #1a1a1a; /* Fondo oscuro para el modal */
+    padding: 40px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px; /* Ancho máximo para el modal */
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+    color: var(--color-text-light);
+    animation: fadeInScale 0.3s ease-out; /* Animación de entrada */
+}
+
+.modal-content h2 {
+    color: var(--color-primary);
+    font-size: 2em;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.modal-content p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--color-text-subtle);
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5em;
+    color: var(--color-text-subtle);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close-button:hover {
+    color: var(--color-primary);
+}
+
+/* Estilos de formulario dentro del modal */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: calc(100% - 20px); /* Ajusta el ancho con padding */
+    padding: 12px 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #0d0d0d;
+    color: var(--color-text-light);
+    font-size: 1em;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical; /* Permite redimensionar verticalmente */
+}
+
+.modal-content .button {
+    width: 100%; /* El botón del formulario ocupa todo el ancho */
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+/* Animación de entrada para el modal */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Media Queries para el modal en móvil */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 25px;
+        margin: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+}

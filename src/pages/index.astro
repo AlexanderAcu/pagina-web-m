@@ -1,11 +1,206 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import TestClassModal from '../components/TestClassModal.jsx'; // Importa el componente del modal de React
+// Importa cualquier otro componente React que vayas a usar, por ejemplo para el modal de contacto si lo creas
+// import ContactModal from '../components/ContactModal.jsx';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Aquí puedes definir las imágenes de las instalaciones (si no están ya en public/)
+// y los datos de los planes si los quieres manejar desde JS, aunque ahora los tenemos hardcodeados en el HTML
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Magno Gym - Entrenamiento de Élite en Río Cuarto">
+    <Header />
+    <main>
+        {/* Sección 1: HERO - Pantalla Principal Impactante */}
+        <section id="hero" class="hero-section">
+            <video autoplay loop muted playsinline poster="/magno-gym-poster.jpg" class="hero-background-video">
+                <source src="/magno-gym-video.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">FUERZA, DISCIPLINA Y RESULTADOS. TU BOX DE CROSSFIT Y SALA DE MUSCULACIÓN EN UN SOLO LUGAR.</h1>
+                <p class="hero-subtitle">El espacio definitivo para superar tus límites y alcanzar tus metas. En el corazón de Río Cuarto.</p>
+                <div class="hero-cta-buttons">
+                    <a href="#plans" class="button primary-button">¡EMPEZÁ A ENTRENAR HOY!</a>
+                    <a href="#" class="button secondary-button" id="open-test-class-modal">RESERVÁ TU CLASE DE PRUEBA</a>
+                </div>
+            </div>
+        </section>
+
+        {/* Sección 2: POR QUÉ MAGNO GYM ES TU MEJOR ELECCIÓN */}
+        <section id="why-magno" class="why-magno-section">
+            <div class="container">
+                <h2 class="section-title">POR QUÉ MAGNO GYM ES TU MEJOR ELECCIÓN</h2>
+                <p class="section-subtitle">Más que un gimnasio, una comunidad que te impulsa.</p>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <span class="icon">🏋️</span>
+                        <h3>Entrenamiento Personalizado</h3>
+                        <p>Programas adaptados a tus objetivos, con seguimiento de profesionales.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">🤝</span>
+                        <h3>Comunidad y Apoyo</h3>
+                        <p>Un ambiente motivador donde todos buscan superarse juntos.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">💪</span>
+                        <h3>Instalaciones de Primer Nivel</h3>
+                        <p>Equipamiento moderno y espacios optimizados para tu rendimiento.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">📅</span>
+                        <h3>Flexibilidad en Planes</h3>
+                        <p>Opciones para que entrenes a tu ritmo, con planes de 2, 3 o ilimitados accesos por semana.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">🤸</span>
+                        <h3>Variedad de Disciplinas</h3>
+                        <p>Elegí entre la intensidad del CrossFit o el desarrollo de fuerza en Musculación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Sección 3: NUESTRAS INSTALACIONES */}
+        <section id="facilities" class="facilities-section">
+            <div class="container">
+                <h2 class="section-title">NUESTRAS INSTALACIONES</h2>
+                <p class="section-subtitle">Espacios diseñados para tu máximo rendimiento y comodidad.</p>
+                <div class="gallery-grid">
+                    {/* Aquí irán las imágenes de tus instalaciones */}
+                    <div class="gallery-item">
+                        <img src="/placeholder-gym-1.jpg" alt="Sala de Musculación" />
+                        <div class="gallery-caption">Sala de Musculación</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="/placeholder-gym-2.jpg" alt="Box de CrossFit" />
+                        <div class="gallery-caption">Area de clase y de Atletas</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="/placeholder-gym-3.jpg" alt="Equipo de Cardio" />
+                        <div class="gallery-caption">Área de Cardio</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="/placeholder-gym-4.jpg" alt="Recepción Magno Gym" />
+                        <div class="gallery-caption">Recepción y Vestuarios</div>
+                    </div>
+                    {/* Agrega más `gallery-item` según tus fotos */}
+                </div>
+                <p class="section-text-center">¡Veni y conoce nuestros espacios, pensados para ti!</p>
+            </div>
+        </section>
+
+        {/* Sección 4: NUESTROS PLANES */}
+        <section id="plans" class="plans-section">
+            <div class="container">
+                <h2 class="section-title">NUESTROS PLANES</h2>
+                <p class="section-subtitle">Encuentra la opción perfecta para tus objetivos y tu ritmo.</p>
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <h3>Plan Básico</h3>
+                        <p class="plan-price">$24000/mes</p>
+                        <ul>
+                            <li>Acceso 2 veces por semana</li>
+                            <li>Clases de CrossFit o Musculación</li>
+                            <li>Seguimiento general</li>
+                        </ul>
+                        <a href="#" class="button primary-button">¡LO QUIERO!</a>
+                    </div>
+                    <div class="plan-card featured-plan">
+                        <h3>Plan Libre</h3>
+                        <p class="plan-price">$30000/mes</p>
+                        <ul>
+                            <li>Acceso ilimitado</li>
+                            <li>Clases de CrossFit o Musculación</li>
+                            <li>Asesoramiento personalizado</li>
+                            <li>Acceso a Planificación Atletas</li>
+                        </ul>
+                        <a href="#" class="button primary-button">¡EL MÁS POPULAR!</a>
+                    </div>
+                    <div class="plan-card">
+                        <h3>Plan Flex</h3>
+                        <p class="plan-price">$26000/mes</p>
+                        <ul>
+                            <li>Acceso 3 veces por semana</li>
+                            <li>Clases de CrossFit o Musculación</li>
+                            <li>Asesoramiento personalizado</li>
+                        </ul>
+                        <a href="#" class="button primary-button">¡ME INTERESA!</a>
+                    </div>
+                </div>
+                <p class="section-text-center">¿Necesitas un plan a medida? ¡Contáctanos!</p>
+            </div>
+        </section>
+
+        {/* Sección 5: CONTACTO Y UBICACIÓN */}
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">CONTACTO Y UBICACIÓN</h2>
+                <p class="section-subtitle">Estamos listos para resolver tus dudas y recibirte.</p>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>¡Escríbenos o Visítanos!</h3>
+                        <p><strong>Dirección:</strong> Mendoza 1860, Río Cuarto</p>
+                        <p><strong>Horario:</strong> Lunes a Viernes: 8:00 - 22:00 | Sábados: 10:00 - 11:00</p>
+                        <p><strong>Teléfono/WhatsApp:</strong> <a href="https://wa.me/5493385599488" target="_blank" rel="noopener noreferrer">3385599488</a></p>
+                        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/magno.gymycrossfit" target="_blank" rel="noopener noreferrer">@magno.gymycrossfit</a></p>
+                        <div class="contact-buttons">
+                            <a href="https://wa.me/5493385599488" target="_blank" rel="noopener noreferrer" class="button primary-button">WhatsApp</a>
+                            <a href="https://www.instagram.com/magno.gymycrossfit" target="_blank" rel="noopener noreferrer" class="button secondary-button">Instagram</a>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        {/* Aquí puedes incrustar un mapa de Google Maps */}
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3345.922440364949!2d-64.35249532349065!3d-33.12569587421313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95d26989f66ed97b%3A0x67a3a6c9e017d84d!2sMendoza%201860%2C%20R%C3%ADo%20Cuarto%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar"
+                            width="600"
+                            height="450"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Ubicación de Magno Gym en Google Maps"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {/* Footer */}
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <a href="#hero">
+                    <img src="/magno-logo.png" alt="Magno Gym Logo" />
+                </a>
+            </div>
+            <div class="footer-contact">
+                <p>Mendoza 1860, Río Cuarto</p>
+                <p>Teléfono/WhatsApp: <a href="https://wa.me/5493385599488" target="_blank" rel="noopener noreferrer">3385599488</a></p>
+                <p>Instagram: <a href="https://www.instagram.com/magno.gymycrossfit" target="_blank" rel="noopener noreferrer">@magno.gymycrossfit</a></p>
+            </div>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#why-magno">¿Por Qué Magno?</a></li>
+                    <li><a href="#facilities">Instalaciones</a></li>
+                    <li><a href="#plans">Planes</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Zonatech. Todos los derechos reservados. Tel 3515168272</p>
+        </div>
+    </footer>
+
+    {/* INICIO - Componente Modal de React (Controlado por React mismo) */}
+    {/* Pasamos el ID del botón que lo activará como una prop a React */}
+    <TestClassModal client:load buttonId="open-test-class-modal" />
+    {/* FIN - Componente Modal de React */}
+
+    </BaseLayout>

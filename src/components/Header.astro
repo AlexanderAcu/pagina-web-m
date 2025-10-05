@@ -1,0 +1,88 @@
+---
+
+---
+
+<header class="main-header">
+    <div class="header-content">
+        <a href="#hero" class="logo">
+            
+            <img src="/magno-logo.png" alt="Magno Gym Logo" />
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#why-magno">¿Por Qué Magno?</a></li>
+                <li><a href="#facilities">Instalaciones</a></li>
+                <li><a href="#plans">Planes</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="header-cta">
+            <a href="#plans" class="button primary-button small-button">¡EMPEZÁ A ENTRENAR HOY!</a>
+        </div>
+        
+    </div>
+</header>
+
+<style>
+    .main-header {
+        position: fixed; /* Lo hace fijo en la parte superior */
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-secondary); /* Fondo negro */
+        color: var(--color-text-light); /* Texto blanco */
+        padding: 15px 30px;
+        z-index: 1000; /* Asegura que esté por encima de todo */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Sombra */
+        display: flex;
+        justify-content: center; /* Centrar el contenido del header */
+        align-items: center;
+    }
+
+    .header-content {
+        width: 100%;
+        max-width: 1200px; /* Limitar el ancho máximo del contenido */
+        display: flex;
+        justify-content: space-between; /* Espacio entre logo, nav y cta */
+        align-items: center;
+    }
+
+    .logo img {
+        height: 50px; /* Tamaño del logo */
+    }
+
+    .main-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 25px; /* Espacio entre los ítems del menú */
+    }
+
+    .main-nav a {
+        color: var(--color-text-light);
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: color 0.3s ease;
+    }
+
+    .main-nav a:hover {
+        color: var(--color-primary); /* Cambia a rojo al pasar el ratón */
+    }
+
+    .small-button {
+        padding: 10px 20px; /* Botón más pequeño para el header */
+        font-size: 0.9em;
+    }
+
+    /* Responsive para móvil */
+    @media (max-width: 900px) {
+        .main-nav, .header-cta {
+            display: none; 
+        }
+        .header-content {
+            justify-content: center; 
+        }
+    }
+</style>
